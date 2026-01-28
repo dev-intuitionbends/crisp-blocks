@@ -1,0 +1,129 @@
+/**
+ * Crisp Blocks Theme Variables
+ *
+ * These CSS variables define the visual appearance of all Crisp Blocks.
+ * Override these in your application to customize the theme.
+ */
+
+:root {
+  /* Surface colors - backgrounds for blocks and UI elements */
+  --crisp-surface-primary: #0a0a0a;
+  --crisp-surface-secondary: #141414;
+  --crisp-surface-hover: #1a1a1a;
+
+  /* Text colors */
+  --crisp-text-primary: #ffffff;
+  --crisp-text-secondary: #a0a0a0;
+  --crisp-text-muted: #666666;
+
+  /* Border colors */
+  --crisp-border-primary: #262626;
+  --crisp-border-secondary: #333333;
+
+  /* Accent colors - used for interactive elements and highlights */
+  --crisp-accent-green: #4ade80;
+  --crisp-accent-red: #f87171;
+  --crisp-accent-cyan: #22d3ee;
+  --crisp-accent-pink: #f472b6;
+  --crisp-accent-yellow: #facc15;
+  --crisp-accent-blue: #3b82f6;
+
+  /* Background colors */
+  --crisp-background: #000000;
+  --crisp-background-content: #0a0a0a;
+
+  /* Semantic colors */
+  --crisp-success: var(--crisp-accent-green);
+  --crisp-error: var(--crisp-accent-red);
+  --crisp-warning: var(--crisp-accent-yellow);
+  --crisp-info: var(--crisp-accent-cyan);
+}
+
+/* Light theme */
+[data-theme="light"],
+.crisp-light {
+  --crisp-surface-primary: #ffffff;
+  --crisp-surface-secondary: #f5f5f5;
+  --crisp-surface-hover: #eeeeee;
+
+  --crisp-text-primary: #171717;
+  --crisp-text-secondary: #525252;
+  --crisp-text-muted: #a3a3a3;
+
+  --crisp-border-primary: #e5e5e5;
+  --crisp-border-secondary: #d4d4d4;
+
+  --crisp-accent-green: #22c55e;
+  --crisp-accent-red: #ef4444;
+  --crisp-accent-cyan: #06b6d4;
+  --crisp-accent-pink: #ec4899;
+  --crisp-accent-yellow: #eab308;
+  --crisp-accent-blue: #2563eb;
+
+  --crisp-background: #fafafa;
+  --crisp-background-content: #ffffff;
+}
+
+/* High contrast theme */
+[data-theme="contrast"],
+.crisp-contrast {
+  --crisp-surface-primary: #000000;
+  --crisp-surface-secondary: #0a0a0a;
+  --crisp-surface-hover: #171717;
+
+  --crisp-text-primary: #ffffff;
+  --crisp-text-secondary: #d4d4d4;
+  --crisp-text-muted: #737373;
+
+  --crisp-border-primary: #404040;
+  --crisp-border-secondary: #525252;
+
+  --crisp-accent-green: #86efac;
+  --crisp-accent-red: #fca5a5;
+  --crisp-accent-cyan: #67e8f9;
+  --crisp-accent-pink: #f9a8d4;
+
+  --crisp-background: #000000;
+  --crisp-background-content: #000000;
+}
+
+/* Base styles for blocks */
+.crisp-block {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--crisp-text-primary);
+  background: var(--crisp-surface-primary);
+}
+
+/* Scrollbar styling */
+.crisp-block ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.crisp-block ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.crisp-block ::-webkit-scrollbar-thumb {
+  background: var(--crisp-border-secondary);
+  border-radius: 3px;
+}
+
+.crisp-block ::-webkit-scrollbar-thumb:hover {
+  background: var(--crisp-text-muted);
+}
+
+/* Block body - prevents drag from grid layout */
+.block-body {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Drag handle for grid layouts */
+.drag-handle {
+  -webkit-user-select: none;
+  user-select: none;
+}

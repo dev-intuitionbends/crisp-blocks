@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Scan source files in core and community packages for Tailwind classes */
+@source "../../core/src/**/*.tsx";
+@source "../../community/src/**/*.tsx";
+
+/* Note: Tailwind v4 includes a CSS reset in @layer base, so we don't need a separate reset.
+   Unlayered CSS rules override layered rules, which would break Tailwind utilities. */
+
+/* Classic theme (default) */
+:root,
+[data-theme="classic"] {
+  --crisp-background: #151f2e;
+  --crisp-surface-primary: #151f2e;
+  --crisp-surface-secondary: #1a2635;
+  --crisp-surface-hover: #1e2d40;
+  --crisp-border-primary: #2a3a4d;
+  --crisp-border-secondary: #1e2d40;
+  --crisp-text-primary: #ffffff;
+  --crisp-text-secondary: #8b9db5;
+  --crisp-text-muted: #5d7290;
+  --crisp-accent-cyan: #3ba7dc;
+  --crisp-accent-pink: #e4607e;
+  --crisp-accent-green: #27ae60;
+  --crisp-accent-red: #e25b5b;
+  --crisp-accent-yellow: #facc15;
+}
+
+/* Contrast theme */
+[data-theme="contrast"] {
+  --crisp-background: #000000;
+  --crisp-surface-primary: #0d0d0d;
+  --crisp-surface-secondary: #1a1a1a;
+  --crisp-surface-hover: #262626;
+  --crisp-border-primary: #333333;
+  --crisp-border-secondary: #262626;
+  --crisp-text-primary: #ffffff;
+  --crisp-text-secondary: #b3b3b3;
+  --crisp-text-muted: #666666;
+  --crisp-accent-cyan: #3ba7dc;
+  --crisp-accent-pink: #e4607e;
+  --crisp-accent-green: #27ae60;
+  --crisp-accent-red: #e25b5b;
+  --crisp-accent-yellow: #facc15;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --crisp-background: #f5f7fa;
+  --crisp-surface-primary: #ffffff;
+  --crisp-surface-secondary: #f0f2f5;
+  --crisp-surface-hover: #e8eaed;
+  --crisp-border-primary: #dce0e5;
+  --crisp-border-secondary: #e8eaed;
+  --crisp-text-primary: #1a1a2e;
+  --crisp-text-secondary: #5c6370;
+  --crisp-text-muted: #8b949e;
+  --crisp-accent-cyan: #0d8cc9;
+  --crisp-accent-pink: #d1456a;
+  --crisp-accent-green: #1e8449;
+  --crisp-accent-red: #c9302c;
+  --crisp-accent-yellow: #ca8a04;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--crisp-background);
+  color: var(--crisp-text-primary);
+  min-height: 100vh;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--crisp-surface-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--crisp-text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crisp-text-secondary);
+}
