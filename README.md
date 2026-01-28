@@ -1,6 +1,6 @@
 # Crisp Blocks
 
-Community-built data blocks for the [Crisp](https://crisp.trade) prediction market dashboard.
+Community-built data blocks for the [Crisp](https://crisp.trade) prediction market terminal.
 
 [![npm version](https://img.shields.io/npm/v/@crisp-blocks/community.svg)](https://www.npmjs.com/package/@crisp-blocks/community)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -79,13 +79,7 @@ import { Star } from "lucide-react";
 export const MyBlock: BlockComponent<MyBlockProps> = ({ onRemove }) => {
   return (
     <Block title="My Block" icon={<Star size={14} />} onRemove={onRemove}>
-      <div
-        className="p-4 rounded-lg"
-        style={{
-          backgroundColor: "var(--crisp-surface-secondary)",
-          color: "var(--crisp-text-primary)",
-        }}
-      >
+      <div className="p-4 rounded-lg bg-surface-secondary text-primary">
         Hello World!
       </div>
     </Block>
@@ -108,29 +102,44 @@ MyBlock.metadata = {
 
 ## Styling
 
-Use **inline styles with CSS variables** for colors:
+Use **Tailwind v4 utility classes** with Crisp's semantic color system:
 
 ```tsx
-// ✅ Good
-style={{ backgroundColor: 'var(--crisp-surface-secondary)' }}
-style={{ color: 'var(--crisp-text-primary)' }}
+// ✅ Recommended - Tailwind classes with semantic colors
+<div className="bg-surface-secondary text-primary border border-border-primary">
+<span className="text-muted">Label</span>
+<span className="text-accent-green">+5.2%</span>
 
-// ❌ Bad - hardcoded colors
-className="bg-gray-900 text-white"
+// ❌ Bad - hardcoded Tailwind colors
+<div className="bg-gray-900 text-white">
 ```
 
-### CSS Variables
+### Available Utility Classes
 
-| Variable                    | Use              |
-| --------------------------- | ---------------- |
-| `--crisp-surface-primary`   | Block background |
-| `--crisp-surface-secondary` | Nested sections  |
-| `--crisp-text-primary`      | Headings         |
-| `--crisp-text-secondary`    | Body text        |
-| `--crisp-text-muted`        | Labels           |
-| `--crisp-accent-green`      | Positive values  |
-| `--crisp-accent-red`        | Negative values  |
-| `--crisp-accent-cyan`       | Links, actions   |
+| Class                   | Use                      |
+| ----------------------- | ------------------------ |
+| `bg-surface-primary`    | Block background         |
+| `bg-surface-secondary`  | Nested sections          |
+| `bg-surface-hover`      | Hover states             |
+| `text-primary`          | Headings, important text |
+| `text-secondary`        | Body text                |
+| `text-muted`            | Labels, hints            |
+| `border-border-primary` | Borders                  |
+| `text-accent-green`     | Success, positive values |
+| `text-accent-red`       | Errors, negative values  |
+| `text-accent-cyan`      | Links, primary actions   |
+| `text-accent-yellow`    | Warnings                 |
+| `text-accent-pink`      | Highlights               |
+
+### Opacity Modifiers
+
+Use Tailwind's opacity modifier for transparent backgrounds:
+
+```tsx
+// 10% opacity background
+<div className="bg-accent-green/10 text-accent-green">Success</div>
+<div className="bg-accent-red/10 text-accent-red">Error</div>
+```
 
 ---
 

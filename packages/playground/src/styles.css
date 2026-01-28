@@ -1,72 +1,230 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
 
 /* Scan source files in core and community packages for Tailwind classes */
 @source "../../core/src/**/*.tsx";
 @source "../../community/src/**/*.tsx";
 
-/* Note: Tailwind v4 includes a CSS reset in @layer base, so we don't need a separate reset.
-   Unlayered CSS rules override layered rules, which would break Tailwind utilities. */
-
-/* Classic theme (default) */
+/* Default theme: Dark */
 :root,
-[data-theme="classic"] {
-  --crisp-background: #151f2e;
-  --crisp-surface-primary: #151f2e;
-  --crisp-surface-secondary: #1a2635;
-  --crisp-surface-hover: #1e2d40;
-  --crisp-border-primary: #2a3a4d;
-  --crisp-border-secondary: #1e2d40;
-  --crisp-text-primary: #ffffff;
-  --crisp-text-secondary: #8b9db5;
-  --crisp-text-muted: #5d7290;
-  --crisp-accent-cyan: #3ba7dc;
-  --crisp-accent-pink: #e4607e;
-  --crisp-accent-green: #27ae60;
-  --crisp-accent-red: #e25b5b;
-  --crisp-accent-yellow: #facc15;
-}
-
-/* Contrast theme */
-[data-theme="contrast"] {
+[data-theme="dark"] {
   --crisp-background: #000000;
+  --crisp-background-content: #000000;
+  --crisp-foreground: #ffffff;
+
+  /* Card and surface colors */
   --crisp-surface-primary: #0d0d0d;
   --crisp-surface-secondary: #1a1a1a;
   --crisp-surface-hover: #262626;
+  --crisp-surface-tertiary: #333333;
+
+  /* Border colors */
   --crisp-border-primary: #333333;
   --crisp-border-secondary: #262626;
+
+  /* Text colors */
   --crisp-text-primary: #ffffff;
   --crisp-text-secondary: #b3b3b3;
   --crisp-text-muted: #666666;
+
+  /* Accent colors */
   --crisp-accent-cyan: #3ba7dc;
+  --crisp-accent-cyan-hover: #4bb8ed;
   --crisp-accent-pink: #e4607e;
+  --crisp-accent-pink-hover: #f0718f;
   --crisp-accent-green: #27ae60;
+  --crisp-accent-green-hover: #2ecc71;
   --crisp-accent-red: #e25b5b;
+  --crisp-accent-red-hover: #f06c6c;
   --crisp-accent-yellow: #facc15;
+
+  /* Gray scale */
+  --crisp-gray-50: #ffffff;
+  --crisp-gray-100: #e5e5e5;
+  --crisp-gray-200: #cccccc;
+  --crisp-gray-300: #b3b3b3;
+  --crisp-gray-400: #808080;
+  --crisp-gray-500: #666666;
+  --crisp-gray-600: #4d4d4d;
+  --crisp-gray-700: #333333;
+  --crisp-gray-800: #1a1a1a;
+  --crisp-gray-900: #0d0d0d;
+  --crisp-gray-950: #000000;
+  --crisp-border: #333333;
+  --crisp-accent: #ffffff;
+  --crisp-logo-filter: none;
 }
 
-/* Light theme */
+/* Classic theme: Dark navy */
+[data-theme="classic"] {
+  --crisp-background: #151f2e;
+  --crisp-background-content: #0d1421;
+  --crisp-foreground: #ffffff;
+
+  /* Card and surface colors */
+  --crisp-surface-primary: #151f2e;
+  --crisp-surface-secondary: #1a2635;
+  --crisp-surface-hover: #1e2d40;
+  --crisp-surface-tertiary: #243447;
+
+  /* Border colors */
+  --crisp-border-primary: #2a3a4d;
+  --crisp-border-secondary: #1e2d40;
+
+  /* Text colors */
+  --crisp-text-primary: #ffffff;
+  --crisp-text-secondary: #8b9db5;
+  --crisp-text-muted: #5d7290;
+
+  /* Accent colors */
+  --crisp-accent-cyan: #3ba7dc;
+  --crisp-accent-cyan-hover: #4bb8ed;
+  --crisp-accent-pink: #e4607e;
+  --crisp-accent-pink-hover: #f0718f;
+  --crisp-accent-green: #27ae60;
+  --crisp-accent-green-hover: #2ecc71;
+  --crisp-accent-red: #e25b5b;
+  --crisp-accent-red-hover: #f06c6c;
+  --crisp-accent-yellow: #facc15;
+
+  /* Gray scale */
+  --crisp-gray-50: #ffffff;
+  --crisp-gray-100: #e5e9f0;
+  --crisp-gray-200: #c8d0dc;
+  --crisp-gray-300: #a3b1c6;
+  --crisp-gray-400: #8b9db5;
+  --crisp-gray-500: #5d7290;
+  --crisp-gray-600: #3d5068;
+  --crisp-gray-700: #2a3a4d;
+  --crisp-gray-800: #1a2635;
+  --crisp-gray-900: #151f2e;
+  --crisp-gray-950: #0d1421;
+  --crisp-border: #2a3a4d;
+  --crisp-accent: #3ba7dc;
+  --crisp-logo-filter: none;
+}
+
+/* Light theme: Clean light mode */
 [data-theme="light"] {
   --crisp-background: #f5f7fa;
+  --crisp-background-content: #ffffff;
+  --crisp-foreground: #1a1a2e;
+
+  /* Card and surface colors */
   --crisp-surface-primary: #ffffff;
   --crisp-surface-secondary: #f0f2f5;
   --crisp-surface-hover: #e8eaed;
+  --crisp-surface-tertiary: #dce0e5;
+
+  /* Border colors */
   --crisp-border-primary: #dce0e5;
   --crisp-border-secondary: #e8eaed;
+
+  /* Text colors */
   --crisp-text-primary: #1a1a2e;
   --crisp-text-secondary: #5c6370;
   --crisp-text-muted: #8b949e;
+
+  /* Accent colors - slightly darker for light bg */
   --crisp-accent-cyan: #0d8cc9;
+  --crisp-accent-cyan-hover: #0a7ab3;
   --crisp-accent-pink: #d1456a;
+  --crisp-accent-pink-hover: #b83a5c;
   --crisp-accent-green: #1e8449;
+  --crisp-accent-green-hover: #1a7340;
   --crisp-accent-red: #c9302c;
+  --crisp-accent-red-hover: #b02a27;
   --crisp-accent-yellow: #ca8a04;
+
+  /* Gray scale - inverted for light mode */
+  --crisp-gray-50: #1a1a2e;
+  --crisp-gray-100: #2d2d44;
+  --crisp-gray-200: #4a4a5c;
+  --crisp-gray-300: #5c6370;
+  --crisp-gray-400: #8b949e;
+  --crisp-gray-500: #a8b0b8;
+  --crisp-gray-600: #c4c9d0;
+  --crisp-gray-700: #dce0e5;
+  --crisp-gray-800: #f0f2f5;
+  --crisp-gray-900: #f5f7fa;
+  --crisp-gray-950: #ffffff;
+  --crisp-border: #dce0e5;
+  --crisp-accent: #0d8cc9;
+  --crisp-logo-filter: invert(1) brightness(0);
+}
+
+/**
+ * Tailwind v4 Theme Integration
+ *
+ * Maps Crisp CSS variables to Tailwind utility classes.
+ * Contributors can use semantic classes like:
+ *   - bg-surface-primary, bg-surface-secondary, bg-surface-hover
+ *   - text-primary, text-secondary, text-muted
+ *   - border-border-primary, border-border-secondary
+ *   - text-accent-green, bg-accent-red/10, etc.
+ */
+@theme inline {
+  /* Colors */
+  --color-background: var(--crisp-background);
+  --color-background-content: var(--crisp-background-content);
+  --color-foreground: var(--crisp-foreground);
+
+  /* Surfaces */
+  --color-surface-primary: var(--crisp-surface-primary);
+  --color-surface-secondary: var(--crisp-surface-secondary);
+  --color-surface-hover: var(--crisp-surface-hover);
+  --color-surface-tertiary: var(--crisp-surface-tertiary);
+
+  /* Borders - use "border" prefix for border-border-primary class */
+  --color-border: var(--crisp-border);
+  --color-border-primary: var(--crisp-border-primary);
+  --color-border-secondary: var(--crisp-border-secondary);
+
+  /* Text - no prefix for text-primary, text-muted classes */
+  --color-primary: var(--crisp-text-primary);
+  --color-secondary: var(--crisp-text-secondary);
+  --color-muted: var(--crisp-text-muted);
+
+  /* Accents */
+  --color-accent: var(--crisp-accent);
+  --color-accent-cyan: var(--crisp-accent-cyan);
+  --color-accent-cyan-hover: var(--crisp-accent-cyan-hover);
+  --color-accent-pink: var(--crisp-accent-pink);
+  --color-accent-pink-hover: var(--crisp-accent-pink-hover);
+  --color-accent-green: var(--crisp-accent-green);
+  --color-accent-green-hover: var(--crisp-accent-green-hover);
+  --color-accent-red: var(--crisp-accent-red);
+  --color-accent-red-hover: var(--crisp-accent-red-hover);
+  --color-accent-yellow: var(--crisp-accent-yellow);
+
+  /* Gray scale */
+  --color-gray-50: var(--crisp-gray-50);
+  --color-gray-100: var(--crisp-gray-100);
+  --color-gray-200: var(--crisp-gray-200);
+  --color-gray-300: var(--crisp-gray-300);
+  --color-gray-400: var(--crisp-gray-400);
+  --color-gray-500: var(--crisp-gray-500);
+  --color-gray-600: var(--crisp-gray-600);
+  --color-gray-700: var(--crisp-gray-700);
+  --color-gray-800: var(--crisp-gray-800);
+  --color-gray-900: var(--crisp-gray-900);
+  --color-gray-950: var(--crisp-gray-950);
+
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--crisp-background);
-  color: var(--crisp-text-primary);
+  background: var(--crisp-background);
+  color: var(--crisp-foreground);
+  font-family: "Inter", sans-serif;
   min-height: 100vh;
 }
 
@@ -77,14 +235,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--crisp-surface-secondary);
+  background: var(--crisp-gray-900);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--crisp-text-muted);
+  background: var(--crisp-gray-600);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--crisp-text-secondary);
+  background: var(--crisp-gray-500);
 }

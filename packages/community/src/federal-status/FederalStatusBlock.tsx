@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback, CSSProperties } from 'react';
-import { Block, BlockComponent } from '@crisp-blocks/core';
+import { useState, useEffect, useCallback } from "react";
+import { Block, BlockComponent } from "@crisp-blocks/core";
 import {
   Building2,
   AlertTriangle,
@@ -11,76 +11,72 @@ import {
   ExternalLink,
   RefreshCw,
   Loader2,
-} from 'lucide-react';
-import type { FederalStatusBlockProps, FederalOperatingStatus } from './types';
+} from "lucide-react";
+import type { FederalStatusBlockProps, FederalOperatingStatus } from "./types";
 
-const OPM_API_URL = 'https://www.opm.gov/json/operatingstatus.json';
-const DEFAULT_MARKET_SLUG = 'will-there-be-another-us-government-shutdown-by-january-31';
+const OPM_API_URL = "https://www.opm.gov/json/operatingstatus.json";
+const DEFAULT_MARKET_SLUG =
+  "will-there-be-another-us-government-shutdown-by-january-31";
 
 /**
  * Get status icon and color based on OPM status
  */
 function getStatusDisplay(status: string, icon: string) {
-  const iconLower = icon?.toLowerCase() || '';
-  const statusLower = status?.toLowerCase() || '';
+  const iconLower = icon?.toLowerCase() || "";
+  const statusLower = status?.toLowerCase() || "";
 
-  if (iconLower.includes('closed') || statusLower.includes('closed') || statusLower.includes('shutdown')) {
+  if (
+    iconLower.includes("closed") ||
+    statusLower.includes("closed") ||
+    statusLower.includes("shutdown")
+  ) {
     return {
       icon: XCircle,
-      color: 'var(--crisp-accent-red)',
-      bgColor: 'rgba(248, 113, 113, 0.1)',
-      label: 'Closed',
+      colorClass: "text-accent-red",
+      bgClass: "bg-accent-red/10",
+      label: "Closed",
     };
   }
 
-  if (iconLower.includes('delay') || statusLower.includes('delay')) {
+  if (iconLower.includes("delay") || statusLower.includes("delay")) {
     return {
       icon: Clock,
-      color: 'var(--crisp-accent-yellow)',
-      bgColor: 'rgba(250, 204, 21, 0.1)',
-      label: 'Delayed',
+      colorClass: "text-accent-yellow",
+      bgClass: "bg-accent-yellow/10",
+      label: "Delayed",
     };
   }
 
-  if (iconLower.includes('early') || statusLower.includes('early') || statusLower.includes('departure')) {
+  if (
+    iconLower.includes("early") ||
+    statusLower.includes("early") ||
+    statusLower.includes("departure")
+  ) {
     return {
       icon: AlertTriangle,
-      color: 'var(--crisp-accent-yellow)',
-      bgColor: 'rgba(250, 204, 21, 0.1)',
-      label: 'Early Departure',
+      colorClass: "text-accent-yellow",
+      bgClass: "bg-accent-yellow/10",
+      label: "Early Departure",
     };
   }
 
-  if (iconLower.includes('open') || statusLower.includes('open')) {
+  if (iconLower.includes("open") || statusLower.includes("open")) {
     return {
       icon: CheckCircle,
-      color: 'var(--crisp-accent-green)',
-      bgColor: 'rgba(74, 222, 128, 0.1)',
-      label: 'Open',
+      colorClass: "text-accent-green",
+      bgClass: "bg-accent-green/10",
+      label: "Open",
     };
   }
 
   // Default/unknown status
   return {
     icon: AlertTriangle,
-    color: 'var(--crisp-text-muted)',
-    bgColor: 'rgba(102, 102, 102, 0.1)',
-    label: status || 'Unknown',
+    colorClass: "text-muted",
+    bgClass: "bg-muted/10",
+    label: status || "Unknown",
   };
 }
-
-// Reusable styles using CSS variables
-const styles = {
-  textMuted: { color: 'var(--crisp-text-muted)' } as CSSProperties,
-  textSecondary: { color: 'var(--crisp-text-secondary)' } as CSSProperties,
-  textPrimary: { color: 'var(--crisp-text-primary)' } as CSSProperties,
-  textAccentRed: { color: 'var(--crisp-accent-red)' } as CSSProperties,
-  textAccentCyan: { color: 'var(--crisp-accent-cyan)' } as CSSProperties,
-  bgSecondary: { backgroundColor: 'var(--crisp-surface-secondary)' } as CSSProperties,
-  bgHover: { backgroundColor: 'var(--crisp-surface-hover)' } as CSSProperties,
-  borderPrimary: { borderColor: 'var(--crisp-border-primary)' } as CSSProperties,
-  borderSecondary: { borderColor: 'var(--crisp-border-secondary)' } as CSSProperties,
-};
 
 export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
   marketSlug = DEFAULT_MARKET_SLUG,
@@ -109,7 +105,7 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
       setError(null);
       setLastUpdated(new Date());
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch status');
+      setError(err instanceof Error ? err.message : "Failed to fetch status");
     } finally {
       setIsLoading(false);
       setIsRefreshing(false);
@@ -142,7 +138,9 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
     fetchStatus(true);
   };
 
-  const statusDisplay = status ? getStatusDisplay(status.StatusSummary, status.Icon) : null;
+  const statusDisplay = status
+    ? getStatusDisplay(status.StatusSummary, status.Icon)
+    : null;
   const StatusIcon = statusDisplay?.icon || AlertTriangle;
 
   return (
@@ -156,14 +154,14 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
           disabled={isRefreshing}
           onMouseEnter={() => setRefreshHover(true)}
           onMouseLeave={() => setRefreshHover(false)}
-          className="p-1 rounded transition-colors disabled:opacity-50"
-          style={{
-            color: refreshHover ? 'var(--crisp-text-primary)' : 'var(--crisp-text-muted)',
-            backgroundColor: refreshHover ? 'var(--crisp-surface-hover)' : 'transparent',
-          }}
+          className={`p-1 rounded transition-colors disabled:opacity-50 ${
+            refreshHover
+              ? "text-primary bg-surface-hover"
+              : "text-muted bg-transparent"
+          }`}
           title="Refresh status"
         >
-          <RefreshCw size={12} className={isRefreshing ? 'animate-spin' : ''} />
+          <RefreshCw size={12} className={isRefreshing ? "animate-spin" : ""} />
         </button>
       }
     >
@@ -171,20 +169,19 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
         {/* Loading State */}
         {isLoading && (
           <div className="flex items-center justify-center py-8">
-            <Loader2 size={24} className="animate-spin" style={styles.textMuted} />
+            <Loader2 size={24} className="animate-spin text-muted" />
           </div>
         )}
 
         {/* Error State */}
         {error && !isLoading && (
           <div className="flex flex-col items-center justify-center py-6 text-center">
-            <AlertTriangle size={24} className="mb-2" style={styles.textAccentRed} />
-            <p className="text-sm" style={styles.textAccentRed}>Failed to load status</p>
-            <p className="text-xs mt-1" style={styles.textMuted}>{error}</p>
+            <AlertTriangle size={24} className="mb-2 text-accent-red" />
+            <p className="text-sm text-accent-red">Failed to load status</p>
+            <p className="text-xs mt-1 text-muted">{error}</p>
             <button
               onClick={handleRefresh}
-              className="mt-3 px-3 py-1 text-xs rounded transition-colors"
-              style={styles.bgSecondary}
+              className="mt-3 px-3 py-1 text-xs rounded transition-colors bg-surface-secondary hover:bg-surface-hover text-primary"
             >
               Try Again
             </button>
@@ -196,48 +193,36 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
           <>
             {/* Main Status Card */}
             <div
-              className="p-4 rounded-lg border"
-              style={{
-                backgroundColor: statusDisplay.bgColor,
-                borderColor: 'var(--crisp-border-primary)',
-              }}
+              className={`p-4 rounded-lg border border-border-primary ${statusDisplay.bgClass}`}
             >
               <div className="flex items-center gap-3 mb-3">
-                <div
-                  className="p-2 rounded-full"
-                  style={{ backgroundColor: statusDisplay.bgColor }}
-                >
-                  <StatusIcon size={24} style={{ color: statusDisplay.color }} />
+                <div className={`p-2 rounded-full ${statusDisplay.bgClass}`}>
+                  <StatusIcon size={24} className={statusDisplay.colorClass} />
                 </div>
                 <div>
-                  <div
-                    className="text-lg font-bold"
-                    style={{ color: statusDisplay.color }}
-                  >
+                  <div className={`text-lg font-bold ${statusDisplay.colorClass}`}>
                     {status.StatusSummary}
                   </div>
-                  <div className="text-xs" style={styles.textMuted}>
-                    {status.Location}
-                  </div>
+                  <div className="text-xs text-muted">{status.Location}</div>
                 </div>
               </div>
 
-              <p className="text-sm leading-relaxed" style={styles.textSecondary}>
+              <p className="text-sm leading-relaxed text-secondary">
                 {status.ShortStatusMessage}
               </p>
             </div>
 
             {/* Details */}
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-2 rounded" style={styles.bgSecondary}>
-                <div className="mb-1" style={styles.textMuted}>Applies To</div>
-                <div className="font-medium" style={styles.textPrimary}>
+              <div className="p-2 rounded bg-surface-secondary">
+                <div className="mb-1 text-muted">Applies To</div>
+                <div className="font-medium text-primary">
                   {status.AppliesTo}
                 </div>
               </div>
-              <div className="p-2 rounded" style={styles.bgSecondary}>
-                <div className="mb-1" style={styles.textMuted}>Status Type</div>
-                <div className="font-medium" style={styles.textPrimary}>
+              <div className="p-2 rounded bg-surface-secondary">
+                <div className="mb-1 text-muted">Status Type</div>
+                <div className="font-medium text-primary">
                   {status.StatusType}
                 </div>
               </div>
@@ -249,51 +234,34 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
                 onClick={handleMarketClick}
                 onMouseEnter={() => setMarketHover(true)}
                 onMouseLeave={() => setMarketHover(false)}
-                className="w-full p-3 rounded-lg border transition-colors text-left"
-                style={{
-                  backgroundColor: 'var(--crisp-surface-secondary)',
-                  borderColor: marketHover
-                    ? 'var(--crisp-border-secondary)'
-                    : 'var(--crisp-border-primary)',
-                }}
+                className={`w-full p-3 rounded-lg border transition-colors text-left bg-surface-secondary ${
+                  marketHover
+                    ? "border-border-secondary"
+                    : "border-border-primary"
+                }`}
               >
                 <div className="flex items-center justify-between">
                   <div>
-                    <div
-                      className="text-[10px] uppercase mb-1"
-                      style={styles.textMuted}
-                    >
+                    <div className="text-[10px] uppercase mb-1 text-muted">
                       Related Market
                     </div>
                     <div
-                      className="text-sm"
-                      style={{
-                        color: marketHover
-                          ? 'var(--crisp-accent-cyan)'
-                          : 'var(--crisp-text-primary)',
-                      }}
+                      className={`text-sm ${marketHover ? "text-accent-cyan" : "text-primary"}`}
                     >
                       Government Shutdown by Jan 31?
                     </div>
                   </div>
                   <ExternalLink
                     size={14}
-                    style={{
-                      color: marketHover
-                        ? 'var(--crisp-accent-cyan)'
-                        : 'var(--crisp-text-muted)',
-                    }}
+                    className={marketHover ? "text-accent-cyan" : "text-muted"}
                   />
                 </div>
               </button>
             )}
 
             {/* OPM Source Link */}
-            <div
-              className="flex items-center justify-between pt-2 border-t"
-              style={styles.borderPrimary}
-            >
-              <div className="text-[10px]" style={styles.textMuted}>
+            <div className="flex items-center justify-between pt-2 border-t border-border-primary">
+              <div className="text-[10px] text-muted">
                 Source: OPM.gov
                 {lastUpdated && (
                   <span className="ml-2">
@@ -305,8 +273,7 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
                 href={status.Url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] hover:underline flex items-center gap-1"
-                style={styles.textAccentCyan}
+                className="text-[10px] hover:underline flex items-center gap-1 text-accent-cyan"
               >
                 View Full Details
                 <ExternalLink size={10} />
@@ -321,13 +288,14 @@ export const FederalStatusBlock: BlockComponent<FederalStatusBlockProps> = ({
 
 // Block metadata for registry
 FederalStatusBlock.metadata = {
-  id: 'federal-status',
-  name: 'Federal Government Status',
-  description: 'Live federal government operating status from OPM.gov - useful for government shutdown markets',
-  author: 'crisp-community',
-  version: '1.0.0',
-  category: 'community',
-  tags: ['government', 'shutdown', 'politics', 'live-data'],
+  id: "federal-status",
+  name: "Federal Government Status",
+  description:
+    "Live federal government operating status from OPM.gov - useful for government shutdown markets",
+  author: "crisp-community",
+  version: "1.0.0",
+  category: "community",
+  tags: ["government", "shutdown", "politics", "live-data"],
   dependencies: {
     dataProviders: [],
     features: [],
@@ -340,6 +308,6 @@ FederalStatusBlock.metadata = {
   },
   // Auto-show for government shutdown market
   targeting: {
-    eventSlugs: ['will-there-be-another-us-government-shutdown-by-january-31'],
+    eventSlugs: ["will-there-be-another-us-government-shutdown-by-january-31"],
   },
 };

@@ -74,12 +74,12 @@ export interface MyBlockProps {
 ### 2.3 Create `MyBlock.tsx`
 
 ```tsx
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { Block, BlockComponent } from '@crisp-blocks/core';
-import { Sparkles } from 'lucide-react';
-import type { MyBlockProps } from './types';
+import { useState, useEffect } from "react";
+import { Block, BlockComponent } from "@crisp-blocks/core";
+import { Sparkles, Loader2, AlertTriangle } from "lucide-react";
+import type { MyBlockProps } from "./types";
 
 export const MyBlock: BlockComponent<MyBlockProps> = ({
   refreshInterval = 60000,
@@ -92,45 +92,31 @@ export const MyBlock: BlockComponent<MyBlockProps> = ({
   useEffect(() => {
     // Fetch your data here
     setIsLoading(false);
-    setData('Hello World!');
+    setData("Hello World!");
   }, []);
 
   return (
-    <Block
-      title="My Block"
-      icon={<Sparkles size={14} />}
-      onRemove={onRemove}
-    >
+    <Block title="My Block" icon={<Sparkles size={14} />} onRemove={onRemove}>
       <div className="space-y-3">
         {/* Loading State */}
         {isLoading && (
-          <div
-            className="p-4 text-center"
-            style={{ color: 'var(--crisp-text-muted)' }}
-          >
-            Loading...
+          <div className="flex items-center justify-center py-8">
+            <Loader2 size={24} className="animate-spin text-muted" />
           </div>
         )}
 
         {/* Error State */}
-        {error && (
-          <div
-            className="p-4 text-center"
-            style={{ color: 'var(--crisp-accent-red)' }}
-          >
-            {error}
+        {error && !isLoading && (
+          <div className="flex flex-col items-center justify-center py-6 text-center">
+            <AlertTriangle size={24} className="mb-2 text-accent-red" />
+            <p className="text-sm text-accent-red">Failed to load data</p>
+            <p className="text-xs mt-1 text-muted">{error}</p>
           </div>
         )}
 
         {/* Content */}
         {data && !isLoading && !error && (
-          <div
-            className="p-4 rounded-lg"
-            style={{
-              backgroundColor: 'var(--crisp-surface-secondary)',
-              color: 'var(--crisp-text-primary)',
-            }}
-          >
+          <div className="p-4 rounded-lg bg-surface-secondary text-primary">
             {data}
           </div>
         )}
@@ -141,13 +127,13 @@ export const MyBlock: BlockComponent<MyBlockProps> = ({
 
 // Required: Block metadata
 MyBlock.metadata = {
-  id: 'my-block',
-  name: 'My Block',
-  description: 'A brief description of what this block does',
-  author: 'your-github-username',
-  version: '1.0.0',
-  category: 'community',
-  tags: ['example', 'starter'],
+  id: "my-block",
+  name: "My Block",
+  description: "A brief description of what this block does",
+  author: "your-github-username",
+  version: "1.0.0",
+  category: "community",
+  tags: ["example", "starter"],
   dependencies: {
     dataProviders: [],
     features: [],
@@ -169,8 +155,8 @@ MyBlock.metadata = {
 ### 2.4 Create `index.ts`
 
 ```tsx
-export { MyBlock } from './MyBlock';
-export type { MyBlockProps } from './types';
+export { MyBlock } from "./MyBlock";
+export type { MyBlockProps } from "./types";
 ```
 
 ### 2.5 Export from the community package
@@ -179,11 +165,11 @@ Edit `packages/community/src/index.ts`:
 
 ```tsx
 // Existing exports
-export { FederalStatusBlock } from './federal-status';
+export { FederalStatusBlock } from "./federal-status";
 
 // Add your block
-export { MyBlock } from './my-block';
-export type { MyBlockProps } from './my-block';
+export { MyBlock } from "./my-block";
+export type { MyBlockProps } from "./my-block";
 ```
 
 ---
@@ -201,22 +187,22 @@ pnpm build
 Edit `packages/playground/src/App.tsx`:
 
 ```tsx
-import { FederalStatusBlock, MyBlock } from '@crisp-blocks/community';
+import { FederalStatusBlock, MyBlock } from "@crisp-blocks/community";
 
 const communityBlocks: BlockConfig[] = [
   {
-    id: 'federal-status',
-    name: 'Federal Status',
+    id: "federal-status",
+    name: "Federal Status",
     // ... existing config
   },
   // Add your block here
   {
-    id: 'my-block',
-    name: 'My Block',
-    description: 'A brief description of what this block does',
-    author: 'your-github-username',
-    version: '1.0.0',
-    tags: ['example', 'starter'],
+    id: "my-block",
+    name: "My Block",
+    description: "A brief description of what this block does",
+    author: "your-github-username",
+    version: "1.0.0",
+    tags: ["example", "starter"],
     component: MyBlock,
     defaultSize: { w: 4, h: 3 },
   },
@@ -233,7 +219,7 @@ Open **http://localhost:3333** and:
 
 1. Click the **+** button to see your block in the picker
 2. Select your block to preview it
-3. **Test all 3 themes** using the theme switcher (Classic, Contrast, Light)
+3. **Test all 3 themes** using the theme switcher (Dark, Classic, Light)
 4. Resize the block to make sure it looks good at different sizes
 5. Verify loading and error states work correctly
 
@@ -244,7 +230,7 @@ Open **http://localhost:3333** and:
 - [ ] Error state is handled
 - [ ] Block is responsive (looks good when resized)
 - [ ] No console errors
-- [ ] Uses CSS variables for all colors (no hardcoded colors)
+- [ ] Uses Tailwind semantic color classes (no hardcoded colors)
 - [ ] TypeScript types are included
 - [ ] Metadata is complete and accurate
 
@@ -281,54 +267,78 @@ Then open a Pull Request on GitHub with:
 
 ---
 
-## Styling Rules
+## Styling with Tailwind v4
 
-### Use inline styles for colors
+Crisp Blocks use Tailwind v4 with a semantic color system. Use the provided utility classes to ensure your block automatically works with all themes (Dark, Classic, Light).
+
+### Semantic Color Classes
 
 ```tsx
-// ✅ Good - inline styles with CSS variables
-<div
-  className="p-4 rounded-lg"
-  style={{
-    backgroundColor: 'var(--crisp-surface-secondary)',
-    color: 'var(--crisp-text-primary)',
-  }}
->
+// ✅ Recommended - Tailwind semantic classes
+<div className="p-4 rounded-lg bg-surface-secondary text-primary">
+  <span className="text-muted">Label:</span>
+  <span className="text-accent-green">+5.2%</span>
+</div>
 
-// ❌ Bad - hardcoded colors
+// ❌ Bad - hardcoded Tailwind colors (won't respect themes)
 <div className="bg-gray-900 text-white">
-
-// ❌ Bad - Tailwind arbitrary values (breaks in host apps)
-<div className="bg-[var(--crisp-surface-secondary)]">
 ```
 
-### Available CSS Variables
+### Available Utility Classes
 
-| Variable | Use For |
-|----------|---------|
-| `--crisp-surface-primary` | Card/block background |
-| `--crisp-surface-secondary` | Nested sections |
-| `--crisp-surface-hover` | Hover states |
-| `--crisp-text-primary` | Headings, important text |
-| `--crisp-text-secondary` | Body text |
-| `--crisp-text-muted` | Labels, hints |
-| `--crisp-border-primary` | Borders |
-| `--crisp-accent-green` | Success, positive values |
-| `--crisp-accent-red` | Errors, negative values |
-| `--crisp-accent-cyan` | Links, primary actions |
-| `--crisp-accent-yellow` | Warnings |
+| Class                     | Use For                  |
+| ------------------------- | ------------------------ |
+| `bg-surface-primary`      | Block/card background    |
+| `bg-surface-secondary`    | Nested sections          |
+| `bg-surface-hover`        | Hover states             |
+| `text-primary`            | Headings, important text |
+| `text-secondary`          | Body text                |
+| `text-muted`              | Labels, hints            |
+| `border-border-primary`   | Primary borders          |
+| `border-border-secondary` | Subtle borders           |
+| `text-accent-green`       | Success, positive values |
+| `text-accent-red`         | Errors, negative values  |
+| `text-accent-cyan`        | Links, primary actions   |
+| `text-accent-yellow`      | Warnings                 |
+| `text-accent-pink`        | Highlights               |
 
-### Tailwind classes you CAN use
+### Opacity Modifiers
 
-Layout and spacing classes work fine:
+Use Tailwind's opacity modifier for transparent accent backgrounds:
 
 ```tsx
-// ✅ These are fine
-className="flex items-center gap-2"
-className="p-4 rounded-lg"
-className="space-y-3"
-className="grid grid-cols-2"
-className="text-sm font-semibold"
+// Status badges with transparent backgrounds
+<div className="px-2 py-1 rounded bg-accent-green/10 text-accent-green">
+  Open
+</div>
+<div className="px-2 py-1 rounded bg-accent-red/10 text-accent-red">
+  Closed
+</div>
+<div className="px-2 py-1 rounded bg-accent-yellow/10 text-accent-yellow">
+  Delayed
+</div>
+```
+
+### Layout Classes (Always Allowed)
+
+Standard Tailwind layout/spacing classes work without restriction:
+
+```tsx
+// ✅ These are always fine
+className = "flex items-center gap-2";
+className = "p-4 rounded-lg";
+className = "space-y-3";
+className = "grid grid-cols-2";
+className = "text-sm font-semibold";
+```
+
+### Custom Colors (Escape Hatch)
+
+For truly custom colors that don't fit the semantic system (e.g., brand colors, chart colors), you can still use inline styles:
+
+```tsx
+// For specific brand or data visualization colors
+<div style={{ backgroundColor: "#FF6B35" }}>Custom brand color</div>
 ```
 
 ---
@@ -343,7 +353,7 @@ const [isLoading, setIsLoading] = useState(true);
 const [error, setError] = useState<string | null>(null);
 
 useEffect(() => {
-  fetch('https://api.example.com/data')
+  fetch("https://api.example.com/data")
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
@@ -365,8 +375,7 @@ useEffect(() => {
     <button
       onClick={handleRefresh}
       disabled={isRefreshing}
-      className="p-1 rounded transition-colors"
-      style={{ color: 'var(--crisp-text-muted)' }}
+      className="p-1 rounded transition-colors text-muted hover:text-primary hover:bg-surface-hover disabled:opacity-50"
     >
       <RefreshCw size={12} className={isRefreshing ? 'animate-spin' : ''} />
     </button>
@@ -374,23 +383,42 @@ useEffect(() => {
 >
 ```
 
-### Hover States
+### Hover States with Tailwind
 
 ```tsx
+// Simple hover with Tailwind
+<button className="text-muted hover:text-primary bg-surface-secondary hover:bg-surface-hover transition-colors">
+  Click me
+</button>
+
+// For more complex hover logic (conditional classes)
 const [isHovered, setIsHovered] = useState(false);
 
 <button
   onMouseEnter={() => setIsHovered(true)}
   onMouseLeave={() => setIsHovered(false)}
-  style={{
-    backgroundColor: isHovered
-      ? 'var(--crisp-surface-hover)'
-      : 'var(--crisp-surface-secondary)',
-    color: isHovered
-      ? 'var(--crisp-text-primary)'
-      : 'var(--crisp-text-muted)',
-  }}
+  className={`transition-colors ${
+    isHovered ? 'text-accent-cyan border-border-secondary' : 'text-primary border-border-primary'
+  }`}
 >
+```
+
+### Status Indicators
+
+```tsx
+function getStatusClasses(status: "open" | "closed" | "delayed") {
+  switch (status) {
+    case "open":
+      return { bg: "bg-accent-green/10", text: "text-accent-green" };
+    case "closed":
+      return { bg: "bg-accent-red/10", text: "text-accent-red" };
+    case "delayed":
+      return { bg: "bg-accent-yellow/10", text: "text-accent-yellow" };
+  }
+}
+
+const { bg, text } = getStatusClasses(status);
+<span className={`px-2 py-1 rounded ${bg} ${text}`}>{status}</span>;
 ```
 
 ---
