@@ -10,8 +10,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@crisp-blocks/core': path.resolve(__dirname, '../core/src'),
-      '@crisp-blocks/community': path.resolve(__dirname, '../community/src'),
+      '@intuition-bends/core-blocks': path.resolve(__dirname, '../core/src'),
+      '@intuition-bends/community-blocks': path.resolve(__dirname, '../community/src'),
     },
   },
 });

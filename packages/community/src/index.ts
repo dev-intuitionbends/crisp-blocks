@@ -1,5 +1,5 @@
 /**
- * @crisp-blocks/community
+ * @intuition-bends/community-blocks
  *
  * Community-contributed blocks for the Crisp prediction market dashboard.
  *

@@ -1,4 +1,4 @@
-import type { BlockProps } from '@crisp-blocks/core';
+import type { BlockProps } from '@intuition-bends/core-blocks';
 
 /**
  * Federal government operating status from OPM API

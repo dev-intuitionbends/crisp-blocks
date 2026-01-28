@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Block, BlockComponent } from "@crisp-blocks/core";
+import { Block, BlockComponent } from "@intuition-bends/core-blocks";
 import {
   Building2,
   AlertTriangle,

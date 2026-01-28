@@ -1,5 +1,5 @@
 {
-  "name": "@crisp-blocks/playground",
+  "name": "@intuition-bends/playground",
   "version": "0.0.1",
   "private": true,
   "type": "module",
@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@crisp-blocks/core": "workspace:*",
-    "@crisp-blocks/community": "workspace:*",
+    "@intuition-bends/core-blocks": "workspace:*",
+    "@intuition-bends/community-blocks": "workspace:*",
     "lucide-react": "^0.447.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
