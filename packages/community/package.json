@@ -1,6 +1,6 @@
 {
   "name": "@intuition-bends/community-blocks",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "description": "Community-contributed blocks for the Crisp prediction market dashboard",
   "license": "MIT",
   "main": "./dist/index.cjs",
@@ -29,19 +29,19 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@intuition-bends/core-blocks": "^0.0.1",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "@intuition-bends/core-blocks": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
     "lucide-react": "^0.344.0"
   },
   "devDependencies": {
     "@intuition-bends/core-blocks": "workspace:*",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tsup": "^8.0.0",
     "typescript": "^5.3.0"
   }
