@@ -77,7 +77,7 @@ export interface MyBlockProps {
 "use client";
 
 import { useState, useEffect } from "react";
-import { Block, BlockComponent } from "@crisp-blocks/core";
+import { Block, BlockComponent } from "@intuition-bends/crisp-blocks";
 import { Sparkles, Loader2, AlertTriangle } from "lucide-react";
 import type { MyBlockProps } from "./types";
 
@@ -187,7 +187,7 @@ pnpm build
 Edit `packages/playground/src/App.tsx`:
 
 ```tsx
-import { FederalStatusBlock, MyBlock } from "@crisp-blocks/community";
+import { FederalStatusBlock, MyBlock } from "@intuition-bends/crisp-blocks";
 
 const communityBlocks: BlockConfig[] = [
   {

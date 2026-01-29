@@ -1,6 +1,6 @@
 {
   "name": "@intuition-bends/crisp-blocks",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Core components and community blocks for the Crisp prediction market dashboard",
   "license": "MIT",
   "main": "./dist/index.cjs",
@@ -15,7 +15,8 @@
     "./theme.css": "./dist/theme.css"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --external react",
