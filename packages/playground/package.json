@@ -9,8 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@intuition-bends/core-blocks": "workspace:*",
-    "@intuition-bends/community-blocks": "workspace:*",
+    "@intuition-bends/crisp-blocks": "workspace:*",
     "lucide-react": "^0.447.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

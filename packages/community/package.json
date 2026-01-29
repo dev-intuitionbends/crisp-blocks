@@ -1,35 +1,30 @@
 {
-  "name": "@intuition-bends/community-blocks",
+  "name": "@intuition-bends/crisp-blocks",
   "version": "1.0.0",
-  "description": "Community-contributed blocks for the Crisp prediction market dashboard",
+  "description": "Core components and community blocks for the Crisp prediction market dashboard",
   "license": "MIT",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
-    "./*": {
-      "import": "./dist/*/index.mjs",
-      "require": "./dist/*/index.cjs",
-      "types": "./dist/*/index.d.ts"
-    }
+    "./theme.css": "./dist/theme.css"
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts --external react --external @intuition-bends/core-blocks",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch --external react --external @intuition-bends/core-blocks",
+    "build": "tsup src/index.ts --format cjs,esm --dts --external react",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch --external react",
     "lint": "eslint src/",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@intuition-bends/core-blocks": "^0.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -37,7 +32,6 @@
     "lucide-react": "^0.344.0"
   },
   "devDependencies": {
-    "@intuition-bends/core-blocks": "workspace:*",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "react": "^19.0.0",

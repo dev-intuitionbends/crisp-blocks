@@ -87,9 +87,6 @@ importers:
         specifier: ^0.344.0
         version: 0.344.0(react@19.2.4)
     devDependencies:
-      '@intuition-bends/core-blocks':
-        specifier: workspace:*
-        version: link:../core
       '@types/react':
         specifier: ^19.0.0
         version: 19.2.10
@@ -136,12 +133,9 @@ importers:
 
   packages/playground:
     dependencies:
-      '@intuition-bends/community-blocks':
+      '@intuition-bends/crisp-blocks':
         specifier: workspace:*
         version: link:../community
-      '@intuition-bends/core-blocks':
-        specifier: workspace:*
-        version: link:../core
       lucide-react:
         specifier: ^0.447.0
         version: 0.447.0(react@19.2.4)

@@ -1,30 +1,30 @@
-'use client';
+"use client";
 
-import { useState, MouseEvent, CSSProperties } from 'react';
-import { Maximize2, Minimize2, X } from 'lucide-react';
-import { createPortal } from 'react-dom';
-import type { BaseBlockProps } from '../types';
+import { useState, MouseEvent, CSSProperties } from "react";
+import { Maximize2, Minimize2, X } from "lucide-react";
+import { createPortal } from "react-dom";
+import type { BaseBlockProps } from "../types";
 
 // CSS variable style helpers
 const styles = {
   container: {
-    backgroundColor: 'var(--crisp-surface-primary)',
-    borderColor: 'var(--crisp-border-primary)',
+    backgroundColor: "var(--crisp-surface-primary)",
+    borderColor: "var(--crisp-border-primary)",
   } as CSSProperties,
   header: {
-    borderColor: 'var(--crisp-border-primary)',
+    borderColor: "var(--crisp-border-primary)",
   } as CSSProperties,
   title: {
-    color: 'var(--crisp-text-primary)',
+    color: "var(--crisp-text-primary)",
   } as CSSProperties,
   icon: {
-    color: 'var(--crisp-text-secondary)',
+    color: "var(--crisp-text-secondary)",
   } as CSSProperties,
   iconMuted: {
-    color: 'var(--crisp-text-muted)',
+    color: "var(--crisp-text-muted)",
   } as CSSProperties,
   fullScreenBg: {
-    backgroundColor: 'var(--crisp-background)',
+    backgroundColor: "var(--crisp-background)",
   } as CSSProperties,
 };
 
@@ -48,7 +48,7 @@ export function Block({
   title,
   icon,
   children,
-  className = '',
+  className = "",
   onRemove,
   headerClassName,
   titleClassName,
@@ -78,8 +78,8 @@ export function Block({
   };
 
   const defaultHeaderClass =
-    'drag-handle flex items-center justify-between px-4 py-3 border-b bg-transparent cursor-grab active:cursor-grabbing';
-  const defaultTitleClass = 'text-sm font-semibold';
+    "drag-handle flex items-center justify-between px-4 py-3 border-b bg-transparent cursor-grab active:cursor-grabbing";
+  const defaultTitleClass = "text-sm font-semibold";
 
   const headerClass = `drag-handle cursor-grab active:cursor-grabbing ${headerClassName || defaultHeaderClass}`;
   const titleClass = titleClassName || defaultTitleClass;
@@ -101,16 +101,17 @@ export function Block({
             onClick={handleExitFullScreen}
             className="p-2 rounded-lg transition-colors"
             style={{
-              color: 'var(--crisp-text-secondary)',
-              backgroundColor: 'transparent',
+              color: "var(--crisp-text-secondary)",
+              backgroundColor: "transparent",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--crisp-text-primary)';
-              e.currentTarget.style.backgroundColor = 'var(--crisp-surface-hover)';
+              e.currentTarget.style.color = "var(--crisp-text-primary)";
+              e.currentTarget.style.backgroundColor =
+                "var(--crisp-surface-hover)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--crisp-text-secondary)';
-              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = "var(--crisp-text-secondary)";
+              e.currentTarget.style.backgroundColor = "transparent";
             }}
           >
             <Minimize2 size={16} />
@@ -119,16 +120,17 @@ export function Block({
             onClick={handleExitFullScreen}
             className="p-2 rounded-lg transition-colors"
             style={{
-              color: 'var(--crisp-text-secondary)',
-              backgroundColor: 'transparent',
+              color: "var(--crisp-text-secondary)",
+              backgroundColor: "transparent",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.color = 'var(--crisp-text-primary)';
-              e.currentTarget.style.backgroundColor = 'var(--crisp-surface-hover)';
+              e.currentTarget.style.color = "var(--crisp-text-primary)";
+              e.currentTarget.style.backgroundColor =
+                "var(--crisp-surface-hover)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.color = 'var(--crisp-text-secondary)';
-              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.color = "var(--crisp-text-secondary)";
+              e.currentTarget.style.backgroundColor = "transparent";
             }}
           >
             <X size={16} />
@@ -164,11 +166,11 @@ export function Block({
               className="p-1.5 rounded-md transition-colors"
               style={{
                 color: hoverMaximize
-                  ? 'var(--crisp-text-primary)'
-                  : 'var(--crisp-text-muted)',
+                  ? "var(--crisp-text-primary)"
+                  : "var(--crisp-text-muted)",
                 backgroundColor: hoverMaximize
-                  ? 'var(--crisp-surface-hover)'
-                  : 'transparent',
+                  ? "var(--crisp-surface-hover)"
+                  : "transparent",
               }}
             >
               <Maximize2 size={14} />
@@ -182,11 +184,11 @@ export function Block({
                 className="p-1.5 rounded-md transition-colors"
                 style={{
                   color: hoverClose
-                    ? 'var(--crisp-accent-pink)'
-                    : 'var(--crisp-text-muted)',
+                    ? "var(--crisp-accent-pink)"
+                    : "var(--crisp-text-muted)",
                   backgroundColor: hoverClose
-                    ? 'var(--crisp-surface-hover)'
-                    : 'transparent',
+                    ? "var(--crisp-surface-hover)"
+                    : "transparent",
                 }}
               >
                 <X size={14} />
@@ -195,12 +197,12 @@ export function Block({
           </div>
         </div>
         <div
-          className={`flex-1 overflow-auto p-3 block-body ${isFullScreen ? 'invisible h-0 overflow-hidden' : ''}`}
+          className={`flex-1 overflow-auto p-3 block-body ${isFullScreen ? "invisible h-0 overflow-hidden" : ""}`}
         >
           {!isFullScreen && children}
         </div>
       </div>
-      {typeof window !== 'undefined' &&
+      {typeof window !== "undefined" &&
         isFullScreen &&
         createPortal(fullScreenContent, document.body)}
     </>

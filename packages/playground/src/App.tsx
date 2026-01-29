@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Sun, Moon, Monitor, Settings, ExternalLink, Plus, X } from 'lucide-react';
-import { FederalStatusBlock } from '@intuition-bends/community-blocks';
+import { FederalStatusBlock } from '@intuition-bends/crisp-blocks';
 
 type Theme = 'classic' | 'contrast' | 'light';
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Block, BlockComponent } from "@intuition-bends/core-blocks";
+import { Block } from "../components/Block";
+import type { BlockComponent } from "../types";
 import {
   Building2,
   AlertTriangle,
