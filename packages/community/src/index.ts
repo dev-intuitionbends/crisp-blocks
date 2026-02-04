@@ -52,3 +52,7 @@ export type { EventContext } from './utils';
 
 export { FederalStatusBlock } from './federal-status';
 export type { FederalStatusBlockProps, FederalOperatingStatus } from './federal-status';
+
+export { BillionaireWealthBlock } from './billionaire-wealth';
+export type { BillionaireWealthBlockProps } from './billionaire-wealth';
+export { POPULAR_BILLIONAIRES } from './billionaire-wealth';

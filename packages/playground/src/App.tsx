@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Sun, Moon, Monitor, Settings, ExternalLink, Plus, X } from 'lucide-react';
-import { FederalStatusBlock } from '@intuition-bends/crisp-blocks';
+import { FederalStatusBlock, BillionaireWealthBlock } from '@intuition-bends/crisp-blocks';
 
 type Theme = 'classic' | 'contrast' | 'light';
 
@@ -25,6 +25,16 @@ const communityBlocks: BlockConfig[] = [
     version: '1.0.0',
     tags: ['government', 'status', 'politics'],
     component: FederalStatusBlock,
+    defaultSize: { w: 4, h: 5 },
+  },
+  {
+    id: 'billionaire-wealth',
+    name: 'Billionaire Wealth',
+    description: 'Real-time billionaire net worth tracker with visual wealth meter',
+    author: 'crisp-community',
+    version: '1.0.0',
+    tags: ['finance', 'wealth', 'billionaires'],
+    component: BillionaireWealthBlock,
     defaultSize: { w: 4, h: 5 },
   },
   // Add more community blocks here as they are created
